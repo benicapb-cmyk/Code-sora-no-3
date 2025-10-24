@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code copiable – Sora 2</title>
+
+  <style>
+    :root{
+      --bg:#0f1220; --panel:#171a2b; --text:#e8ecff; --muted:#a7b0d9; --brand:#7aa2ff; --ok:#59d68a; --border:#232743;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100dvh;display:grid;place-items:center;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, #233 0%, transparent 55%),
+        radial-gradient(1200px 800px at 90% 20%, #223 0%, transparent 55%),
+        var(--bg);
+      color:var(--text);
+      font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+    .card{
+      width:min(680px,92vw);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      padding:22px;
+    }
+    h1{margin:0 0 12px;font-size:clamp(20px,4vw,28px)}
+    .muted{color:var(--muted)}
+    .code-box{
+      margin:14px 0 16px;background:var(--panel);
+      border:1px dashed var(--border);border-radius:14px;
+      padding:22px;display:flex;align-items:center;justify-content:space-between;gap:12px
+    }
+    .code{font:700 clamp(22px,6vw,40px)/1 var(--mono);letter-spacing:.08em;user-select:all}
+    .btn{
+      appearance:none;border:1px solid var(--border);color:var(--text);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
+      transition:transform .05s ease,border-color .2s ease;
+    }
+    .btn:hover{border-color:rgba(122,162,255,.7)}
+    .btn:active{transform:translateY(1px)}
+    .btn.ok{color:#0f2b1e;background:linear-gradient(180deg,#62e9a3,#41c57f);border-color:#2db56d}
+    footer{margin-top:14px;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Votre code Sora 2</h1>
+    <p class="muted">Copiez-le en un clic</p>
+
+    <div class="code-box">
+      <span id="code" class="code" aria-live="polite">0YSBC4</span>
+      <button id="copy" class="btn" aria-label="Copier le code">Copier</button>
+    </div><br>
+    <div class="code-box">
+      <span id="code" class="code" aria-live="polite">KQZ3HZ</span>
+      <button id="copy" class="btn" aria-label="Copier le code">Copier</button>
+    </div>
+    
+
+    <footer>Astuce : Cliquez sur Copier pour copier le code.Chaque code peut creer 6 nouveaux comptes </footer>
+  </main>
+
+  <script>
+    const codeEl = document.getElementById('code');
+    const copyBtn = document.getElementById('copy');
+
+    async function copy(text, btn){
+      try{
+        const t = text || codeEl.textContent;
+        if(navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(t);
+        }else{
+          const ta=document.createElement('textarea');
+          ta.value=t;ta.style.position='fixed';ta.style.left='-9999px';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+        }
+        const prev=btn.textContent;btn.textContent='Copié !';btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=prev;btn.classList.remove('ok')},1200);
+      }catch(e){alert('Copie impossible : '+e)}
+    }
+
+    copyBtn.addEventListener('click',()=> copy(codeEl.textContent, copyBtn));
+    codeEl.addEventListener('click',()=> copy(codeEl.textContent, copyBtn));
+  </script>
+</body>
+</html>
+
